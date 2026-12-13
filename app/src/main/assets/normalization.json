@@ -1,0 +1,41 @@
+{
+  "sequenceLength": 45,
+  "featuresPerFrame": 144,
+  "numHands": 2,
+  "handLandmarks": 21,
+  "poseLandmarks": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "coordsPerLandmark": 3,
+  "minShoulderWidth": 0.1,
+  "defaultShoulderWidth": 0.25,
+  "defaultMidShoulder": [
+    0.5,
+    0.4,
+    0.0
+  ],
+  "handWristNormalizedRelativeTo": "midShoulder",
+  "handFingersNormalizedRelativeTo": "handWrist",
+  "poseNormalizedRelativeTo": "midShoulder",
+  "scaleBy": "shoulderWidth",
+  "confidenceThreshold": 0.6,
+  "labels": [
+    "HELLO",
+    "THANK_YOU",
+    "YES",
+    "NO",
+    "PLEASE",
+    "SORRY",
+    "HELP",
+    "WATER",
+    "FOOD",
+    "MOTHER",
+    "FATHER",
+    "MORE"
+  ]
+}

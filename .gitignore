@@ -1,0 +1,27 @@
+# Gradle & Android build outputs
+.gradle/
+build/
+app/build/
+local.properties
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Python training artifacts & environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+training/artifacts/dataset.npz
+training/data/
+
+# OS files
+.DS_Store
+Thumbs.db

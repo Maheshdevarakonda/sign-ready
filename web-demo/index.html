@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Ready — Laptop Demo Preview</title>
+  <style>
+    :root {
+      --teal: #0B5D5B;
+      --teal-soft: #D3ECEA;
+      --on-teal: #062F2E;
+      --amber: #9A5B00;
+      --amber-soft: #FEF0D1;
+      --on-amber: #452700;
+      --green: #166534;
+      --green-soft: #DCFCE7;
+      --orange: #9A3412;
+      --orange-soft: #FFEDD5;
+      --bg: #F6F9F8;
+      --surface: #FFFFFF;
+      --border: #D0DBD9;
+      --ink: #0F172A;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(145deg, #072625 0%, #0E3B3A 55%, #12272D 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: center;
+      justify-content: center;
+      max-width: 1080px;
+      width: 100%;
+    }
+
+    /* Presenter Side Panel */
+    .presenter-panel {
+      flex: 1 1 320px;
+      max-width: 420px;
+      color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .presenter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(94, 234, 212, 0.14);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: #5EEAD4;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      width: fit-content;
+    }
+    .presenter-panel h1 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.15;
+    }
+    .presenter-panel p {
+      margin: 0;
+      color: #CBD5E1;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+    .presenter-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .presenter-card h3 {
+      margin: 0;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #99F6E4;
+    }
+    .presenter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .p-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .p-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .p-btn.primary {
+      background: #14B8A6;
+      border-color: #14B8A6;
+      color: #042F2E;
+    }
+
+    /* Phone Shell */
+    .phone-frame {
+      width: 390px;
+      height: 780px;
+      background: #0F172A;
+      border-radius: 42px;
+      padding: 12px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-screen {
+      flex: 1;
+      background: var(--bg);
+      border-radius: 32px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .status-bar {
+      height: 28px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      border-bottom: 1px solid #EEF2F1;
+      flex-shrink: 0;
+    }
+    .screen-body {
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+    }
+    .bottom-nav {
+      height: 68px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 4px 6px;
+      flex-shrink: 0;
+    }
+    .nav-item {
+      flex: 1;
+      min-height: 52px;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 14px;
+    }
+    .nav-item .nav-pill {
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+    .nav-item.active {
+      color: var(--teal);
+    }
+    .nav-item.active .nav-pill {
+      background: var(--teal-soft);
+    }
+
+    /* Shared UI primitives matching Compose screens */
+    .pad { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .h1 { font-size: 26px; font-weight: 800; color: var(--teal); margin: 0; }
+    .h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 0; }
+    .h3 { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0; }
+    .body { font-size: 14px; line-height: 1.45; color: var(--ink); margin: 0; }
+    .muted { font-size: 13px; line-height: 1.4; color: var(--muted); margin: 0; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(11, 93, 91, 0.25);
+      background: var(--teal-soft);
+      color: var(--on-teal);
+    }
+    .badge.airplane {
+      background: var(--green-soft);
+      border-color: rgba(22, 101, 52, 0.3);
+      color: var(--green);
+    }
+    .badge.compact {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .btn {
+      min-height: 48px;
+      border-radius: 14px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      width: 100%;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--teal); color: #FFFFFF; }
+    .btn-lg { min-height: 56px; font-size: 17px; }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--teal);
+      border: 1.5px solid var(--teal);
+    }
+    .btn-neutral {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: #FFFFFF;
+      color: #B91C1C;
+      border: 1.5px solid #B91C1C;
+    }
+
+    .row { display: flex; gap: 10px; }
+    .row > * { flex: 1; }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--ink); }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chip.dynamic { background: var(--amber-soft); color: var(--on-amber); }
+    .chip.static { background: var(--teal-soft); color: var(--on-teal); }
+    .chip.twohands { background: #E0E7FF; color: #1E3A8A; }
+
+    /* Practice Stage */
+    .practice-stage {
+      height: 100%;
+      min-height: 676px;
+      background: #0D1F23;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px;
+    }
+    .practice-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .practice-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+      opacity: 0.85;
+    }
+    .practice-top, .practice-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sign-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .sign-pill {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.92);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .sign-pill.active {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .ring-wrap {
+      width: 56px;
+      height: 56px;
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-text {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--teal);
+      transition: width 0.25s ease;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .cal-cell {
+      height: 50px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+    .cal-cell.active { background: var(--green-soft); border-color: rgba(22,101,52,0.4); color: var(--green); font-weight: 700; }
+    .cal-cell.today { border: 2px solid var(--teal); }
+
+    .switch-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .banner {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      border: 1px solid rgba(22, 101, 52, 0.3);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- Presenter Controls -->
+    <div class="presenter-panel">
+      <div class="presenter-badge">Open Innovation • Laptop Presentation Preview</div>
+      <h1>Sign Ready</h1>
+      <p>
+        Interactive browser preview of the 6 Android screens using the real
+        <code>signs.json</code> vocabulary and 45-frame normalized sequences from
+        <code>demo_sequences.json</code>.
+      </p>
+
+      <div class="presenter-card">
+        <h3>Live Demo Controls</h3>
+        <div class="presenter-actions">
+          <button class="p-btn primary" onclick="toggleAirplaneMode()">
+            ✈ <span id="airplaneBtnLabel">Enable Airplane Mode</span>
+          </button>
+          <button class="p-btn" onclick="activateDemoMode()">✨ Preload Demo Mode (3 signs)</button>
+          <button class="p-btn" onclick="jumpScreen('practice')">🎥 Jump to Practice</button>
+          <a class="p-btn" href="/app/build/outputs/apk/debug/app-debug.apk" download>⬇ Download APK</a>
+        </div>
+      </div>
+
+      <div class="presenter-card">
+        <h3>90-Second Pitch Flow</h3>
+        <p style="font-size: 13px;">
+          1. Toggle <strong>Airplane Mode</strong> &amp; tap <strong>Demo Mode</strong> on Home.<br/>
+          2. Open <strong>Practice</strong> → run the 1.5s hand skeleton capture (or test the <em>"Not sure, try again"</em> state).<br/>
+          3. Inspect <strong>Result</strong>, <strong>Progress</strong> (14-day streak), <strong>Game</strong> (Parent-Child), and <strong>Settings</strong> (offline voice &amp; privacy).
+        </p>
+      </div>
+    </div>
+
+    <!-- Phone Preview -->
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar">
+          <span id="clockLabel">18:40</span>
+          <span id="statusIcons">🔒 No INTERNET perm</span>
+        </div>
+
+        <div id="screenBody" class="screen-body"></div>
+
+        <nav class="bottom-nav">
+          <button class="nav-item active" data-tab="home" onclick="jumpScreen('home')">
+            <span class="nav-pill">🏠</span><span>Home</span>
+          </button>
+          <button class="nav-item" data-tab="practice" onclick="jumpScreen('practice')">
+            <span class="nav-pill">🎥</span><span>Practice</span>
+          </button>
+          <button class="nav-item" data-tab="progress" onclick="jumpScreen('progress')">
+            <span class="nav-pill">📊</span><span>Progress</span>
+          </button>
+          <button class="nav-item" data-tab="game" onclick="jumpScreen('game')">
+            <span class="nav-pill">👨‍👧</span><span>Game</span>
+          </button>
+          <button class="nav-item" data-tab="settings" onclick="jumpScreen('settings')">
+            <span class="nav-pill">⚙️</span><span>Settings</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const HAND_CONNECTIONS = [
+      [0,1],[1,2],[2,3],[3,4],
+      [0,5],[5,6],[6,7],[7,8],
+      [0,9],[9,10],[10,11],[11,12],
+      [0,13],[13,14],[14,15],[15,16],
+      [0,17],[17,18],[18,19],[19,20],
+      [5,9],[9,13],[13,17]
+    ];
+    const POSE_CONNECTIONS = [[0,1],[0,2],[2,4],[1,3],[3,5]];
+
+    const state = {
+      screen: "home",
+      airplaneMode: false,
+      signs: [],
+      demoSequences: {},
+      selectedSignId: "HELLO",
+      showSkeleton: true,
+      voiceFeedback: false,
+      banner: null,
+      // Practice runtime
+      cameraGranted: false,
+      backupMode: true,
+      webcamStream: null,
+      isCapturing: false,
+      captureProgress: 0,
+      currentLandmarks: null,
+      lastOutcome: null,
+      // Persisted local progress
+      progress: loadStoredProgress(),
+      // Game state
+      game: {
+        childScore: 0,
+        parentScore: 0,
+        roundsPlayed: 0,
+        seconds: 45,
+        timerId: null,
+        showWord: true,
+        round: null
+      }
+    };
+
+    function loadStoredProgress() {
+      try {
+        const raw = localStorage.getItem("sign_ready_web_progress");
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { bySign: {}, totalMs: 0, streakDays: {} };
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem("sign_ready_web_progress", JSON.stringify(state.progress));
+      } catch (_) {}
+    }
+
+    function isoOffset(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function recordAttempt(signId, accuracy, durationMs = 1500, daysAgo = 0) {
+      const cur = state.progress.bySign[signId] || { best: 0, count: 0 };
+      cur.best = Math.max(cur.best, accuracy);
+      cur.count += 1;
+      state.progress.bySign[signId] = cur;
+      state.progress.totalMs += durationMs;
+      const key = isoOffset(daysAgo);
+      state.progress.streakDays[key] = (state.progress.streakDays[key] || 0) + 1;
+      saveProgress();
+    }
+
+    function computeSummary() {
+      const entries = Object.values(state.progress.bySign);
+      const practiced = entries.filter(e => e.count > 0).length;
+      const avg = entries.length ? entries.reduce((a, b) => a + b.best, 0) / entries.length : 0;
+      let streak = 0;
+      for (let i = 0; i < 14; i++) {
+        if ((state.progress.streakDays[isoOffset(i)] || 0) > 0) streak++;
+        else if (i > 0) break;
+      }
+      return { practiced, total: state.signs.length || 12, avg, streak, totalMs: state.progress.totalMs };
+    }
+
+    function toggleAirplaneMode() {
+      state.airplaneMode = !state.airplaneMode;
+      document.getElementById("airplaneBtnLabel").textContent =
+        state.airplaneMode ? "Disable Airplane Mode" : "Enable Airplane Mode";
+      document.getElementById("statusIcons").textContent =
+        state.airplaneMode ? "✈ Airplane • Offline" : "🔒 No INTERNET perm";
+      render();
+    }
+
+    function activateDemoMode() {
+      recordAttempt("HELLO", 0.89, 1500, 2);
+      recordAttempt("THANK_YOU", 0.81, 1500, 1);
+      recordAttempt("WATER", 0.72, 1500, 0);
+      state.banner = "Demo Mode ready: 3 sample attempts added locally.";
+      render();
+    }
+
+    function resetProgress() {
+      state.progress = { bySign: {}, totalMs: 0, streakDays: {} };
+      saveProgress();
+      state.banner = "All local practice history has been cleared.";
+      render();
+    }
+
+    function jumpScreen(screen) {
+      state.screen = screen;
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        const t = btn.dataset.tab;
+        const active = (t === screen) || (t === "practice" && screen === "result");
+        btn.classList.toggle("active", active);
+      });
+      render();
+    }
+
+    function selectSign(signId) {
+      state.selectedSignId = signId;
+      state.lastOutcome = null;
+      state.captureProgress = 0;
+      render();
+    }
+
+    function nextSign() {
+      const idx = state.signs.findIndex(s => s.id === state.selectedSignId);
+      const next = state.signs[(idx + 1) % state.signs.length];
+      if (next) selectSign(next.id);
+    }
+
+    function reconstructLandmarks(vec) {
+      const midX = 0.5, midY = 0.42, sw = 0.28;
+      const getHand = (offset) => {
+        let energy = 0;
+        for (let i = 0; i < 63; i++) energy += Math.abs(vec[offset + i] || 0);
+        if (energy < 0.01) return null;
+        const wx = midX + (vec[offset] || 0) * sw;
+        const wy = midY + (vec[offset + 1] || 0) * sw;
+        const pts = [[wx, wy]];
+        for (let i = 1; i < 21; i++) {
+          const b = offset + i * 3;
+          pts.push([wx + (vec[b] || 0) * sw, wy + (vec[b + 1] || 0) * sw]);
+        }
+        return pts;
+      };
+      const hands = [];
+      const h1 = getHand(0);
+      const h2 = getHand(63);
+      if (h1) hands.push(h1);
+      if (h2) hands.push(h2);
+      const pose = [];
+      for (let i = 0; i < 6; i++) {
+        const b = 126 + i * 3;
+        pose.push([midX + (vec[b] || 0) * sw, midY + (vec[b + 1] || 0) * sw]);
+      }
+      return { hands, pose };
+    }
+
+    function drawSkeletonOnCanvas() {
+      const canvas = document.getElementById("skeletonCanvas");
+      if (!canvas || !state.showSkeleton || !state.currentLandmarks) return;
+      const ctx = canvas.getContext("2d");
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const { hands, pose } = state.currentLandmarks;
+      if (pose && pose.length >= 6) {
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
+        ctx.lineWidth = 2.5;
+        POSE_CONNECTIONS.forEach(([a, b]) => {
+          ctx.beginPath();
+          ctx.moveTo(pose[a][0] * canvas.width, pose[a][1] * canvas.height);
+          ctx.lineTo(pose[b][0] * canvas.width, pose[b][1] * canvas.height);
+          ctx.stroke();
+        });
+      }
+
+      const colors = ["#2DD4BF", "#FBBF24"];
+      hands.forEach((hand, hi) => {
+        ctx.strokeStyle = colors[hi] || "#2DD4BF";
+        ctx.lineWidth = 3;
+        HAND_CONNECTIONS.forEach(([a, b]) => {
+          ctx.beginPath();
+          ctx.moveTo(hand[a][0] * canvas.width, hand[a][1] * canvas.height);
+          ctx.lineTo(hand[b][0] * canvas.width, hand[b][1] * canvas.height);
+          ctx.stroke();
+        });
+        hand.forEach((pt, idx) => {
+          const isTip = [4, 8, 12, 16, 20].includes(idx);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.beginPath();
+          ctx.arc(pt[0] * canvas.width, pt[1] * canvas.height, isTip ? 5 : 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = isTip ? "#0B5D5B" : (colors[hi] || "#2DD4BF");
+          ctx.beginPath();
+          ctx.arc(pt[0] * canvas.width, pt[1] * canvas.height, isTip ? 3 : 2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+    }
+
+    function speakOffline(text) {
+      if (!state.voiceFeedback || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.98;
+      window.speechSynthesis.speak(u);
+    }
+
+    function runPracticeCapture(simulateUnsure = false) {
+      if (state.isCapturing) return;
+      const target = state.signs.find(s => s.id === state.selectedSignId) || state.signs[0];
+      if (!target) return;
+
+      const seq = state.demoSequences[target.id] || [];
+      state.isCapturing = true;
+      state.lastOutcome = null;
+      state.captureProgress = 0;
+      render();
+
+      let frame = 0;
+      const total = 45;
+      const timer = setInterval(() => {
+        if (simulateUnsure) {
+          state.currentLandmarks = null;
+        } else if (seq[frame]) {
+          state.currentLandmarks = reconstructLandmarks(seq[frame]);
+        }
+        frame++;
+        state.captureProgress = frame / total;
+        const pctEl = document.getElementById("ringPct");
+        const circEl = document.getElementById("ringCircle");
+        if (pctEl) pctEl.textContent = (state.captureProgress * 1.5).toFixed(1) + "s";
+        if (circEl) circEl.setAttribute("stroke-dashoffset", String(138 * (1 - state.captureProgress)));
+        drawSkeletonOnCanvas();
+
+        if (frame >= total) {
+          clearInterval(timer);
+          state.isCapturing = false;
+          if (simulateUnsure) {
+            state.lastOutcome = {
+              target,
+              predicted: null,
+              isUnsure: true,
+              isMatch: false,
+              confidence: 0.42,
+              cue: "Keep your hand inside the frame.",
+              top3: []
+            };
+            speakOffline("Not sure, try again. Keep your hand inside the frame.");
+          } else {
+            const conf = 0.87;
+            const others = state.signs.filter(s => s.id !== target.id).slice(0, 2);
+            state.lastOutcome = {
+              target,
+              predicted: target,
+              isUnsure: false,
+              isMatch: true,
+              confidence: conf,
+              cue: "Good. Try it once more for consistency.",
+              top3: [
+                { sign: target, score: conf },
+                ...(others[0] ? [{ sign: others[0], score: 0.08 }] : []),
+                ...(others[1] ? [{ sign: others[1], score: 0.04 }] : [])
+              ]
+            };
+            recordAttempt(target.id, conf, 1500, 0);
+            speakOffline(`${target.displayName}, 87 percent. Good. Try it once more for consistency.`);
+          }
+          render();
+        }
+      }, 33);
+    }
+
+    async function enableLaptopCamera() {
+      try {
+        state.webcamStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        state.cameraGranted = true;
+        state.backupMode = false;
+      } catch (_) {
+        state.cameraGranted = false;
+        state.backupMode = true;
+        state.banner = "Webcam unavailable — switched cleanly to Guided Practice Backup Mode.";
+      }
+      render();
+    }
+
+    function initGameRound() {
+      if (state.signs.length < 4) return;
+      const target = state.signs[Math.floor(Math.random() * state.signs.length)];
+      const others = state.signs.filter(s => s.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [target, ...others].sort(() => Math.random() - 0.5);
+      state.game.round = { target, options, selectedId: null };
+      state.game.showWord = true;
+    }
+
+    function pickGameOption(id) {
+      const r = state.game.round;
+      if (!r || r.selectedId) return;
+      r.selectedId = id;
+      state.game.childScore += 1;
+      if (id === r.target.id) state.game.parentScore += 1;
+      state.game.roundsPlayed += 1;
+      render();
+    }
+
+    function toggleGameTimer() {
+      if (state.game.timerId) {
+        clearInterval(state.game.timerId);
+        state.game.timerId = null;
+        render();
+        return;
+      }
+      if (state.game.seconds <= 0) state.game.seconds = 45;
+      state.game.timerId = setInterval(() => {
+        state.game.seconds = Math.max(0, state.game.seconds - 1);
+        if (state.game.seconds === 0) {
+          clearInterval(state.game.timerId);
+          state.game.timerId = null;
+        }
+        if (state.screen === "game") render();
+      }, 1000);
+      render();
+    }
+
+    function resetGame() {
+      if (state.game.timerId) clearInterval(state.game.timerId);
+      state.game = {
+        childScore: 0,
+        parentScore: 0,
+        roundsPlayed: 0,
+        seconds: 45,
+        timerId: null,
+        showWord: true,
+        round: null
+      };
+      initGameRound();
+      render();
+    }
+
+    function offlineBadgeHtml(compact = false) {
+      const cls = state.airplaneMode ? "badge airplane" : "badge";
+      const title = state.airplaneMode ? "Airplane Mode • 100% Offline" : "Works without internet";
+      if (compact) {
+        return `<div class="${cls} compact">${state.airplaneMode ? "✈ Airplane • Offline" : "📵 Works without internet"}</div>`;
+      }
+      return `
+        <div class="${cls}">
+          <span style="font-size:18px;">${state.airplaneMode ? "✈" : "📵"}</span>
+          <div>
+            <div style="font-weight:700;font-size:14px;">${title}</div>
+            <div style="font-size:12px;opacity:0.9;">No INTERNET permission • On-device only</div>
+          </div>
+        </div>`;
+    }
+
+    function chipsHtml(sign) {
+      return `
+        <div class="chip-row">
+          <span class="chip ${sign.isDynamic ? "dynamic" : "static"}">
+            ${sign.isDynamic ? "🔄 Moving sign" : "✋ Hold steady"}
+          </span>
+          ${sign.requiresTwoHands ? `<span class="chip twohands">🙌 2 hands</span>` : ""}
+        </div>`;
+    }
+
+    function renderHome() {
+      const sum = computeSummary();
+      return `
+        <div class="pad">
+          <div>
+            <h2 class="h1">Sign Ready</h2>
+            <p class="body" style="margin-top:4px;">Offline Indian Sign Language practice coach for hearing parents and deaf children.</p>
+          </div>
+          ${offlineBadgeHtml(false)}
+          ${state.banner ? `<div class="banner"><span>✓ ${state.banner}</span><button onclick="state.banner=null;render()" style="border:none;background:none;font-weight:700;cursor:pointer;">✕</button></div>` : ""}
+          <button class="btn btn-primary btn-lg" onclick="jumpScreen('practice')">▶ Start Practice</button>
+
+          <div class="h3">Your Family Progress</div>
+          <div class="row">
+            <div class="stat-card"><span class="stat-val">${sum.practiced}/${sum.total}</span><span class="stat-lbl">Signs practiced</span></div>
+            <div class="stat-card"><span class="stat-val">${sum.practiced ? Math.round(sum.avg * 100) + "%" : "--"}</span><span class="stat-lbl">Avg accuracy</span></div>
+            <div class="stat-card"><span class="stat-val">${sum.streak}d</span><span class="stat-lbl">Day streak</span></div>
+          </div>
+
+          <div class="row">
+            <button class="card" style="cursor:pointer;text-align:left;" onclick="jumpScreen('progress')">
+              <span style="font-size:20px;">📊</span>
+              <span class="h3">Progress</span>
+              <span class="muted">12 signs &amp; streak</span>
+            </button>
+            <button class="card" style="cursor:pointer;text-align:left;" onclick="jumpScreen('game')">
+              <span style="font-size:20px;">👨‍👧</span>
+              <span class="h3">Family Game</span>
+              <span class="muted">Parent &amp; child</span>
+            </button>
+          </div>
+
+          <div class="row">
+            <button class="btn btn-outline" onclick="activateDemoMode()">✨ Demo Mode</button>
+            <button class="btn btn-neutral" onclick="jumpScreen('settings')">⚙️ Settings</button>
+          </div>
+
+          <div class="card">
+            <p class="muted">Privacy promise: Your camera stays on your phone. No video is saved, uploaded, or shared.</p>
+          </div>
+        </div>`;
+    }
+
+    function renderPractice() {
+      const target = state.signs.find(s => s.id === state.selectedSignId) || state.signs[0];
+      if (!target) return `<div class="pad"><p>Loading signs...</p></div>`;
+      const out = state.lastOutcome;
+
+      return `
+        <div class="practice-stage">
+          ${state.cameraGranted && !state.backupMode ? `<video id="webcamVideo" class="practice-video" autoplay playsinline muted></video>` : ""}
+          <canvas id="skeletonCanvas" class="practice-canvas"></canvas>
+
+          <div class="practice-top">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              ${offlineBadgeHtml(true)}
+              <button class="sign-pill" onclick="enableLaptopCamera()" style="background:rgba(15,23,42,0.8);color:#fff;border-color:rgba(255,255,255,0.3);">
+                ${state.cameraGranted && !state.backupMode ? "📷 Webcam On" : "📷 Try Webcam"}
+              </button>
+            </div>
+
+            <div class="card" style="background:rgba(255,255,255,0.94);">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <div class="muted" style="font-size:11px;">Practice sign</div>
+                  <div style="font-size:22px;font-weight:800;color:var(--teal);">${target.displayName}</div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                  ${chipsHtml(target)}
+                  <span style="font-size:11px;font-weight:700;color:var(--green);">
+                    ${state.backupMode ? "Guided simulator" : "Webcam + skeleton"}
+                  </span>
+                </div>
+              </div>
+              <p class="body" style="font-size:13px;">${target.description}</p>
+            </div>
+
+            <div class="sign-scroll">
+              ${state.signs.map(s => `
+                <button class="sign-pill ${s.id === target.id ? "active" : ""}" onclick="selectSign('${s.id}')">${s.displayName}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="practice-bottom">
+            ${out ? `
+              <div class="card" style="background:rgba(255,255,255,0.97);border-width:2px;border-color:${out.isUnsure ? "var(--amber)" : "var(--green)"};">
+                <div style="padding:10px 12px;border-radius:12px;background:${out.isUnsure ? "var(--amber-soft)" : "var(--green-soft)"};color:${out.isUnsure ? "var(--on-amber)" : "var(--green)"};font-weight:700;">
+                  ${out.isUnsure ? "❓ Not sure, try again" : `✓ Matched: ${out.predicted.displayName} (${Math.round(out.confidence * 100)}%)`}
+                </div>
+                <div class="body" style="font-weight:600;">Coach tip: ${out.cue}</div>
+                ${!out.isUnsure && out.top3.length ? `<div class="muted" style="font-size:12px;">Top matches: ${out.top3.map(t => `${t.sign.displayName} ${Math.round(t.score * 100)}%`).join(" • ")}</div>` : ""}
+                <div class="row">
+                  <button class="btn btn-neutral" onclick="state.lastOutcome=null;render()">↻ Try Again</button>
+                  <button class="btn btn-primary" onclick="nextSign()">⏭ Next Sign</button>
+                </div>
+                <button class="btn btn-outline" onclick="jumpScreen('result')">Open Full Result Screen</button>
+              </div>
+            ` : `
+              <div class="card" style="background:rgba(255,255,255,0.95);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div class="ring-wrap">
+                    <svg width="56" height="56" style="transform:rotate(-90deg);">
+                      <circle cx="28" cy="28" r="22" stroke="#D0DBD9" stroke-width="5" fill="none"></circle>
+                      <circle id="ringCircle" cx="28" cy="28" r="22" stroke="#0B5D5B" stroke-width="5" fill="none" stroke-dasharray="138" stroke-dashoffset="138" stroke-linecap="round"></circle>
+                    </svg>
+                    <span id="ringPct" class="ring-text">1.5s</span>
+                  </div>
+                  <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+                    <button class="btn btn-primary" ${state.isCapturing ? "disabled" : ""} onclick="runPracticeCapture(false)">
+                      ${state.isCapturing ? "Hold steady..." : "▶ Practice Sign (1.5s)"}
+                    </button>
+                    <button class="btn btn-neutral" style="min-height:40px;font-size:12px;" ${state.isCapturing ? "disabled" : ""} onclick="runPracticeCapture(true)">
+                      Preview "Not Sure" Retry State
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>`;
+    }
+
+    function renderResult() {
+      const out = state.lastOutcome;
+      if (!out) {
+        return `
+          <div class="pad">
+            <h2 class="h1">Practice Result</h2>
+            <div class="card">
+              <div class="h3">No practice attempt yet.</div>
+              <p class="muted">Complete a 1.5-second sign on the Practice screen to see your score and coaching tip.</p>
+              <button class="btn btn-primary" onclick="jumpScreen('practice')">Go to Practice</button>
+            </div>
+          </div>`;
+      }
+      const pct = Math.round(out.confidence * 100);
+      return `
+        <div class="pad">
+          <h2 class="h1">Practice Result</h2>
+          <div style="padding:18px;border-radius:18px;background:${out.isUnsure ? "var(--amber-soft)" : "var(--green-soft)"};color:${out.isUnsure ? "var(--on-amber)" : "var(--green)"};">
+            <div style="font-size:21px;font-weight:800;">
+              ${out.isUnsure ? "❓ Not sure, try again" : `✓ Well done! Clear ${out.target.displayName}`}
+            </div>
+            <div style="margin-top:6px;font-weight:600;">Target sign: ${out.target.displayName}</div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="h3">Accuracy score</span>
+              <span class="h2" style="color:${out.isUnsure ? "var(--amber)" : "var(--green)"};">${out.isUnsure ? `Unsure (${pct}%)` : `${pct}%`}</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%;background:${out.isUnsure ? "var(--amber)" : "var(--green)"};"></div></div>
+          </div>
+          <div class="card">
+            <div class="h3">💡 One tip for next time</div>
+            <p class="body">${out.cue}</p>
+            <p class="muted">Remember: ${out.target.correctiveTip}</p>
+          </div>
+          <button class="btn btn-primary btn-lg" onclick="state.lastOutcome=null;jumpScreen('practice')">↻ Practice again</button>
+          <button class="btn btn-outline btn-lg" onclick="nextSign();jumpScreen('practice')">⏭ Choose another sign</button>
+        </div>`;
+    }
+
+    function renderProgress() {
+      const sum = computeSummary();
+      const cells = [];
+      const dayNames = ["Su","Mo","Tu","We","Th","Fr","Sa"];
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        const done = (state.progress.streakDays[key] || 0) > 0;
+        cells.push(`
+          <div class="cal-cell ${done ? "active" : ""} ${i === 0 ? "today" : ""}">
+            <span>${dayNames[d.getDay()]}</span>
+            <strong>${d.getDate()}</strong>
+            <span>${done ? "✓" : ""}</span>
+          </div>`);
+      }
+
+      return `
+        <div class="pad">
+          <h2 class="h1">Practice Progress</h2>
+          <div class="row">
+            <div class="stat-card"><span class="stat-val">${sum.practiced}/${sum.total}</span><span class="stat-lbl">Signs practiced</span></div>
+            <div class="stat-card"><span class="stat-val">${sum.streak}d</span><span class="stat-lbl">Current streak</span></div>
+            <div class="stat-card"><span class="stat-val">${Math.round(sum.totalMs / 1000)}s</span><span class="stat-lbl">Practice time</span></div>
+          </div>
+
+          <div class="card">
+            <div class="h3">📅 14-Day Streak Calendar</div>
+            <div class="calendar-grid">${cells.join("")}</div>
+          </div>
+
+          <div class="h3">All 12 Practice Signs</div>
+          ${state.signs.map(s => {
+            const p = state.progress.bySign[s.id] || { best: 0, count: 0 };
+            const pct = Math.round(p.best * 100);
+            return `
+              <div class="card" style="cursor:pointer;" onclick="selectSign('${s.id}');jumpScreen('practice')">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div>
+                    <div class="h3">${s.displayName}</div>
+                    ${chipsHtml(s)}
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-weight:700;color:${p.count === 0 ? "var(--muted)" : pct >= 75 ? "var(--green)" : "var(--amber)"};">
+                      ${p.count === 0 ? "Not tried yet" : `Best ${pct}%`}
+                    </div>
+                    <div class="muted">${p.count} ${p.count === 1 ? "try" : "tries"}</div>
+                  </div>
+                </div>
+                ${p.count > 0 ? `<div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%;"></div></div>` : ""}
+              </div>`;
+          }).join("")}
+        </div>`;
+    }
+
+    function renderGame() {
+      if (!state.game.round) initGameRound();
+      const g = state.game;
+      const r = g.round;
+      if (!r) return `<div class="pad"><p>Loading game...</p></div>`;
+
+      return `
+        <div class="pad">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h2 class="h2" style="color:var(--teal);">Family Practice Game</h2>
+              <p class="muted">Child signs • Parent guesses</p>
+            </div>
+            <button class="btn btn-neutral" style="width:auto;" onclick="resetGame()">↻ Reset</button>
+          </div>
+
+          <div class="row">
+            <div class="stat-card" style="align-items:center;"><span class="stat-val">${g.childScore}</span><span class="stat-lbl">Child Score</span></div>
+            <div class="stat-card" style="align-items:center;"><span class="stat-val">${g.parentScore}</span><span class="stat-lbl">Parent Score</span></div>
+            <button class="stat-card" style="align-items:center;cursor:pointer;border-color:var(--teal);" onclick="toggleGameTimer()">
+              <span class="stat-val" style="color:var(--teal);">${g.seconds}s</span>
+              <span class="stat-lbl">${g.timerId ? "Tap pause" : "45s timer"}</span>
+            </button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="h3" style="color:var(--teal);">1. Child signs this word:</span>
+              <button class="btn btn-neutral" style="width:auto;min-height:38px;padding:4px 10px;" onclick="state.game.showWord=!state.game.showWord;render()">
+                ${g.showWord ? "Hide" : "Show"}
+              </button>
+            </div>
+            ${g.showWord ? `
+              <div style="font-size:26px;font-weight:800;">${r.target.displayName}</div>
+              ${chipsHtml(r.target)}
+              <p class="muted">${r.target.description}</p>
+            ` : `<p class="muted">Word hidden from parent! Tap Show if needed.</p>`}
+          </div>
+
+          <div class="h3">2. Parent picks the sign:</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            ${r.options.map(opt => {
+              const answered = !!r.selectedId;
+              const isTarget = opt.id === r.target.id;
+              const isSel = opt.id === r.selectedId;
+              let style = "";
+              if (answered && isTarget) style = "background:var(--green-soft);border-color:var(--green);color:var(--green);";
+              else if (answered && isSel && !isTarget) style = "background:var(--orange-soft);border-color:var(--orange);color:var(--orange);";
+              return `<button class="btn btn-neutral" style="min-height:56px;${style}" ${answered ? "disabled" : ""} onclick="pickGameOption('${opt.id}')">${opt.displayName}</button>`;
+            }).join("")}
+          </div>
+
+          ${r.selectedId ? `
+            <div class="banner" style="background:${r.selectedId === r.target.id ? "var(--green-soft)" : "var(--orange-soft)"};color:${r.selectedId === r.target.id ? "var(--green)" : "var(--orange)"};">
+              ${r.selectedId === r.target.id ? "✓ Great teamwork! Both players earned a point." : `Close! The sign was ${r.target.displayName}.`}
+            </div>
+            <button class="btn btn-primary" onclick="initGameRound();render()">⏭ Next Word</button>
+          ` : ""}
+        </div>`;
+    }
+
+    function renderSettings() {
+      return `
+        <div class="pad">
+          <h2 class="h1">Settings &amp; Privacy</h2>
+          ${offlineBadgeHtml(false)}
+          ${state.banner ? `<div class="banner"><span>✓ ${state.banner}</span><button onclick="state.banner=null;render()" style="border:none;background:none;font-weight:700;cursor:pointer;">✕</button></div>` : ""}
+
+          <label class="switch-row">
+            <div>
+              <div class="h3">Show skeleton overlay</div>
+              <div class="muted">Draw hand and shoulder guide lines on the camera screen.</div>
+            </div>
+            <input type="checkbox" ${state.showSkeleton ? "checked" : ""} onchange="state.showSkeleton=this.checked;render()" style="width:22px;height:22px;accent-color:var(--teal);" />
+          </label>
+
+          <label class="switch-row">
+            <div>
+              <div class="h3">Voice feedback</div>
+              <div class="muted">Speak coaching tips aloud using offline speech.</div>
+            </div>
+            <input type="checkbox" ${state.voiceFeedback ? "checked" : ""} onchange="state.voiceFeedback=this.checked;render()" style="width:22px;height:22px;accent-color:var(--teal);" />
+          </label>
+
+          <button class="btn btn-outline" onclick="activateDemoMode()">✨ Demo Mode: Load 3 Sample Attempts</button>
+          <button class="btn btn-danger" onclick="resetProgress()">🗑 Reset progress</button>
+
+          <div class="card">
+            <div class="h3">🔒 About Privacy &amp; Scope</div>
+            <p class="body" style="font-size:13px;">Sign Ready is an offline Indian Sign Language practice coach for 12 everyday signs. It is not a full ISL translator.</p>
+            <p class="muted" style="font-size:12px;">
+              • Zero internet permission: app cannot send data online.<br/>
+              • Camera frames stay in memory only and are discarded immediately.<br/>
+              • Practice scores and streaks are stored locally on your phone.<br/>
+              • Educational practice tool only; sign definitions should be reviewed with a certified ISL instructor before production use.
+            </p>
+          </div>
+        </div>`;
+    }
+
+    function render() {
+      const el = document.getElementById("screenBody");
+      if (state.screen === "home") el.innerHTML = renderHome();
+      else if (state.screen === "practice") el.innerHTML = renderPractice();
+      else if (state.screen === "result") el.innerHTML = renderResult();
+      else if (state.screen === "progress") el.innerHTML = renderProgress();
+      else if (state.screen === "game") el.innerHTML = renderGame();
+      else if (state.screen === "settings") el.innerHTML = renderSettings();
+
+      if (state.screen === "practice") {
+        const video = document.getElementById("webcamVideo");
+        if (video && state.webcamStream) video.srcObject = state.webcamStream;
+        if (!state.currentLandmarks && state.demoSequences[state.selectedSignId]?.[10]) {
+          state.currentLandmarks = reconstructLandmarks(state.demoSequences[state.selectedSignId][10]);
+        }
+        requestAnimationFrame(drawSkeletonOnCanvas);
+      }
+    }
+
+    async function boot() {
+      const [signsRes, seqRes] = await Promise.all([
+        fetch("/signs.json").then(r => r.json()),
+        fetch("/app/src/main/assets/demo_sequences.json").then(r => r.json())
+      ]);
+      state.signs = signsRes.signs || [];
+      state.demoSequences = seqRes || {};
+      if (state.signs.length) state.selectedSignId = state.signs[0].id;
+      render();
+    }
+    boot();
+  </script>
+</body>
+</html>

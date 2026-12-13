@@ -1,0 +1,103 @@
+{
+  "_comment": "Sign vocabulary configuration for Sign Ready. WARNING: All sign descriptions, hand counts, and corrective tips MUST be validated by a certified Indian Sign Language (ISL) instructor before production use.",
+  "version": 1,
+  "vocabularySize": 12,
+  "signs": [
+    {
+      "id": "HELLO",
+      "displayName": "Hello",
+      "description": "Raise an open hand near your forehead with palm facing out and give a small wave.",
+      "correctiveTip": "Keep your fingers together and wave smoothly from eye level.",
+      "isDynamic": true,
+      "requiresTwoHands": false
+    },
+    {
+      "id": "THANK_YOU",
+      "displayName": "Thank You",
+      "description": "Touch your fingertips lightly to your chin, then move your flat hand forward.",
+      "correctiveTip": "Start with fingertips near your chin and keep your palm flat as you move outward.",
+      "isDynamic": true,
+      "requiresTwoHands": false
+    },
+    {
+      "id": "YES",
+      "displayName": "Yes",
+      "description": "Make a gentle fist at chest height and nod it forward twice from the wrist.",
+      "correctiveTip": "Move from your wrist rather than your whole arm so the nod stays clear.",
+      "isDynamic": true,
+      "requiresTwoHands": false
+    },
+    {
+      "id": "NO",
+      "displayName": "No",
+      "description": "Bring your index and middle fingers together to tap your thumb cleanly.",
+      "correctiveTip": "Keep your hand at chest height and open and close your fingers clearly.",
+      "isDynamic": true,
+      "requiresTwoHands": false
+    },
+    {
+      "id": "PLEASE",
+      "displayName": "Please",
+      "description": "Place your flat open palm on the center of your chest and make a gentle circle.",
+      "correctiveTip": "Keep your palm flat against your chest and slow down the circular motion.",
+      "isDynamic": true,
+      "requiresTwoHands": false
+    },
+    {
+      "id": "SORRY",
+      "displayName": "Sorry",
+      "description": "Make a soft fist over your chest and move it in one steady small circle.",
+      "correctiveTip": "Keep your fist closed gently at chest height so the hand shape is clear.",
+      "isDynamic": true,
+      "requiresTwoHands": false
+    },
+    {
+      "id": "HELP",
+      "displayName": "Help",
+      "description": "Rest a closed fist with thumb up on your other flat palm, and lift both hands slightly.",
+      "correctiveTip": "Keep both hands visible inside the frame as you lift them together.",
+      "isDynamic": true,
+      "requiresTwoHands": true
+    },
+    {
+      "id": "WATER",
+      "displayName": "Water",
+      "description": "Hold three fingers up with thumb and pinky curled, and tap gently near your chin.",
+      "correctiveTip": "Hold the hand shape steady near your chin without blocking your face.",
+      "isDynamic": false,
+      "requiresTwoHands": false
+    },
+    {
+      "id": "FOOD",
+      "displayName": "Food",
+      "description": "Bring all fingertips together into a small bunch and tap lightly toward your mouth.",
+      "correctiveTip": "Keep all five fingertips pinched together and tap near your mouth slowly.",
+      "isDynamic": true,
+      "requiresTwoHands": false
+    },
+    {
+      "id": "MOTHER",
+      "displayName": "Mother",
+      "description": "Spread your fingers wide and gently touch your thumb to your chin.",
+      "correctiveTip": "Keep your fingers relaxed and open so the thumb contact on your chin is visible.",
+      "isDynamic": false,
+      "requiresTwoHands": false
+    },
+    {
+      "id": "FATHER",
+      "displayName": "Father",
+      "description": "Spread your fingers wide and gently touch your thumb to your forehead.",
+      "correctiveTip": "Raise your hand to forehead level with your palm open to the side.",
+      "isDynamic": false,
+      "requiresTwoHands": false
+    },
+    {
+      "id": "MORE",
+      "displayName": "More",
+      "description": "Pinch fingertips together on both hands and tap the two hands together at chest height.",
+      "correctiveTip": "Bring both hands together clearly at chest height in the center of the camera.",
+      "isDynamic": true,
+      "requiresTwoHands": true
+    }
+  ]
+}

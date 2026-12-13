@@ -1,0 +1,5 @@
+numpy>=1.26.0
+tensorflow>=2.16.0
+# Required for extracting raw MP4 videos (Python 3.10-3.12 recommended):
+mediapipe>=0.10.14
+opencv-python>=4.9.0
